@@ -1,0 +1,327 @@
+{
+  "info": {
+    "name": "AuthLab API (DEV)",
+    "description": "Lab-only Postman collection aligned to AuthLab OpenAPI. Flow: 1) POST /auth/session (DEV bootstrap) to get cookie + csrfToken, 2) call other endpoints using the cookie, 3) include X-CSRF-Token on write endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:5000/api/v1", "type": "string" },
+    { "key": "devApiKey", "value": "CHANGE_ME", "type": "string" },
+    { "key": "csrfToken", "value": "", "type": "string" },
+    { "key": "user", "value": "", "type": "string" },
+    { "key": "msg_id", "value": "1", "type": "string" },
+    { "key": "note_id", "value": "1", "type": "string" },
+    { "key": "foreign_note_id", "value": "4", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /auth/session (DEV bootstrap)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{devApiKey}}", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/auth/session"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  try {",
+                  "    const j = pm.response.json();",
+                  "    if (j?.csrf_token) pm.collectionVariables.set('csrfToken', j.csrf_token);",
+                  "    if (j?.user) pm.collectionVariables.set('user', j.user);",
+                  "  } catch (e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /auth/session (status)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/auth/session"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guestbook",
+      "item": [
+        {
+          "name": "GET /guestbook/messages (list)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/guestbook/messages?limit=20&offset=0"
+          }
+        },
+        {
+          "name": "GET /guestbook/messages/{msg_id} (detail)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/guestbook/messages/{{msg_id}}"
+          }
+        },
+        {
+          "name": "POST /guestbook/messages (missing CSRF -> 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"hello without csrf\"\n}"
+            },
+            "url": "{{baseUrl}}/guestbook/messages"
+          }
+        },
+        {
+          "name": "POST /guestbook/messages (wrong Content-Type -> 415)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "text/plain", "type": "text" },
+              { "key": "X-CSRF-Token", "value": "{{csrfToken}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"wrong content type\"\n}"
+            },
+            "url": "{{baseUrl}}/guestbook/messages"
+          }
+        },
+        {
+          "name": "POST /guestbook/messages (invalid JSON -> 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" },
+              { "key": "X-CSRF-Token", "value": "{{csrfToken}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"broken json\"\n"
+            },
+            "url": "{{baseUrl}}/guestbook/messages"
+          }
+        },
+        {
+          "name": "POST /guestbook/messages (empty -> 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" },
+              { "key": "X-CSRF-Token", "value": "{{csrfToken}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"   \"\n}"
+            },
+            "url": "{{baseUrl}}/guestbook/messages"
+          }
+        },
+        {
+          "name": "POST /guestbook/messages (markup rejected -> 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" },
+              { "key": "X-CSRF-Token", "value": "{{csrfToken}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"<b>hello</b>\"\n}"
+            },
+            "url": "{{baseUrl}}/guestbook/messages"
+          }
+        },
+        {
+          "name": "POST /guestbook/messages (create, happy path)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" },
+              { "key": "X-CSRF-Token", "value": "{{csrfToken}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"hello from postman\"\n}"
+            },
+            "url": "{{baseUrl}}/guestbook/messages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  try {",
+                  "    const j = pm.response.json();",
+                  "    if (j?.id) pm.collectionVariables.set('msg_id', String(j.id));",
+                  "  } catch (e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "GET /products (list, default)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/products?limit=20&offset=0&sort_by=name&sort_dir=asc"
+          }
+        },
+        {
+          "name": "GET /products (search q=lap, baseline)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/products?q=lap&limit=2&offset=0&sort_by=name&sort_dir=asc"
+          }
+        },
+        {
+          "name": "GET /products (middle page)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/products?q=lap&limit=2&offset=2&sort_by=name&sort_dir=asc"
+          }
+        },
+        {
+          "name": "GET /products (SQLi negative q=' OR 1=1--)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/products?q=' OR 1=1--&limit=2&offset=0&sort_by=name&sort_dir=asc"
+          }
+        },
+        {
+          "name": "GET /products (filters min/max)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/products?q=lap&min_price=1000&max_price=1500&limit=20&offset=0&sort_by=price&sort_dir=asc"
+          }
+        },
+        {
+          "name": "GET /products (invalid range -> 400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/products?min_price=1500&max_price=1000&limit=20&offset=0&sort_by=name&sort_dir=asc"
+          }
+        },
+        {
+          "name": "GET /products (invalid sort_by -> 400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/products?q=lap&limit=20&offset=0&sort_by=owner&sort_dir=asc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        {
+          "name": "GET /notes (list, first page)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/notes?limit=2&offset=0&sort_by=title&sort_dir=asc"
+          }
+        },
+        {
+          "name": "GET /notes (invalid sort_by -> 400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/notes?limit=20&offset=0&sort_by=owner&sort_dir=asc"
+          }
+        },
+        {
+          "name": "GET /notes/{note_id} (detail, own note)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/notes/{{note_id}}"
+          }
+        },
+        {
+          "name": "GET /notes/{foreign_note_id} (masked 404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/notes/{{foreign_note_id}}"
+          }
+        },
+        {
+          "name": "GET /notes/999 (masked 404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": "{{baseUrl}}/notes/999"
+          }
+        }
+      ]
+    }
+  ]
+}

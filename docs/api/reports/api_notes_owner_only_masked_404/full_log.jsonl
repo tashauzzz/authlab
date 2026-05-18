@@ -1,0 +1,7 @@
+{"ts": "2026-04-20T19:59:17.851724Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "api_auth", "reason": "dev_api_key", "route": "/api/v1/auth/session", "meta": null}
+{"ts": "2026-04-20T19:59:17.851944Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "api_session_create", "reason": "ok", "route": "/api/v1/auth/session", "meta": null}
+{"ts": "2026-04-20T19:59:25.390865Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "api_notes", "reason": "list", "route": "/api/v1/notes", "meta": {"user": "admin", "sort": "title:asc", "limit": 2, "offset": 0, "count": 2, "total": 3}}
+{"ts": "2026-04-20T20:06:58.135525Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "api_notes", "reason": "detail_ok", "route": "/api/v1/notes/1", "meta": {"note_id": 1}}
+{"ts": "2026-04-20T20:11:26.199673Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "api_notes", "reason": "detail_masked_404", "route": "/api/v1/notes/4", "meta": {"note_id": 4}}
+{"ts": "2026-04-20T20:15:52.884648Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "api_notes", "reason": "detail_masked_404", "route": "/api/v1/notes/999", "meta": {"note_id": 999}}
+{"ts": "2026-04-20T20:26:53.167148Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "api_notes", "reason": "invalid_sort_by", "route": "/api/v1/notes", "meta": {"sort_by": "owner"}}

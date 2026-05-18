@@ -1,0 +1,9 @@
+{"ts": "2026-05-09T11:32:58.254732Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-05-09T11:33:06.953034Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "success", "reason": "mfa_ok", "route": "/mfa", "meta": null}
+{"ts": "2026-05-09T11:33:09.903789Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "sqli_surface", "reason": "concat_raw", "route": "/products", "meta": {"len": 0, "searched": false, "count": 0}}
+{"ts": "2026-05-09T11:33:16.200874Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "sqli_surface", "reason": "concat_raw", "route": "/products", "meta": {"len": 10, "searched": true, "count": 18}}
+{"ts": "2026-05-09T11:33:27.736959Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "logout", "reason": "ok", "route": "/logout", "meta": null}
+{"ts": "2026-05-09T11:33:59.961228Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-05-09T11:34:10.020602Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "success", "reason": "mfa_ok", "route": "/mfa", "meta": null}
+{"ts": "2026-05-09T11:34:11.683420Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "sqli_surface", "reason": "param_safe", "route": "/products", "meta": {"len": 0, "searched": false, "count": 0}}
+{"ts": "2026-05-09T11:34:15.079493Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "sqli_surface", "reason": "param_safe", "route": "/products", "meta": {"len": 10, "searched": true, "count": 0}}

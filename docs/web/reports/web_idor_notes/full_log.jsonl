@@ -1,0 +1,13 @@
+{"ts": "2026-04-27T15:56:59.467499Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-04-27T15:57:15.200313Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "success", "reason": "mfa_ok", "route": "/mfa", "meta": null}
+{"ts": "2026-04-27T15:57:39.809154Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "idor_surface", "reason": "index_poc", "route": "/notes", "meta": {"count": 3}}
+{"ts": "2026-04-27T15:58:42.521359Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "idor_surface", "reason": "no_owner_check", "route": "/note/1", "meta": {"note_id": 1, "owner": "admin"}}
+{"ts": "2026-04-27T16:01:05.599370Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "idor_surface", "reason": "no_owner_check", "route": "/note/4", "meta": {"note_id": 4, "owner": "alice"}}
+{"ts": "2026-04-27T17:45:37.311834Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "logout", "reason": "ok", "route": "/logout", "meta": null}
+{"ts": "2026-04-27T17:47:06.652522Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-04-27T17:47:26.542147Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "success", "reason": "mfa_ok", "route": "/mfa", "meta": null}
+{"ts": "2026-04-27T17:47:52.136729Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "idor_surface", "reason": "index_safe", "route": "/notes", "meta": {"count": 3}}
+{"ts": "2026-04-27T17:47:53.763742Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "idor_surface", "reason": "owner_enforced", "route": "/note/1", "meta": {"note_id": 1, "owner": "admin"}}
+{"ts": "2026-04-27T17:47:59.015891Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "idor_surface", "reason": "blocked_404", "route": "/note/4", "meta": {"note_id": 4}}
+{"ts": "2026-04-27T17:56:50.811234Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "idor_surface", "reason": "owner_enforced", "route": "/note/1", "meta": {"note_id": 1, "owner": "admin"}}
+

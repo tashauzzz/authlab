@@ -1,0 +1,9 @@
+{"ts": "2026-05-08T14:26:06.555227Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-05-08T14:26:14.597091Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "success", "reason": "mfa_ok", "route": "/mfa", "meta": null}
+{"ts": "2026-05-08T14:26:18.214189Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "reflected_poc", "route": "/search", "meta": {"len": 0}}
+{"ts": "2026-05-08T14:27:33.781815Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "reflected_poc", "route": "/search", "meta": {"len": 28}}
+{"ts": "2026-05-08T14:27:44.897808Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "logout", "reason": "ok", "route": "/logout", "meta": null}
+{"ts": "2026-05-08T14:28:40.444724Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-05-08T14:28:48.041018Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "success", "reason": "mfa_ok", "route": "/mfa", "meta": null}
+{"ts": "2026-05-08T14:28:56.531995Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "reflected_safe", "route": "/search", "meta": {"len": 0}}
+{"ts": "2026-05-08T14:29:00.241013Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "reflected_safe", "route": "/search", "meta": {"len": 28}}

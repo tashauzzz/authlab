@@ -1,0 +1,33 @@
+{"ts": "2026-05-09T15:05:18.897416Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-05-09T15:05:33.936669Z", "ip": "127.0.0.1", "username": "admin", "user_exists": false, "result": "invalid", "reason": "csrf_bad", "route": "/login", "meta": null}
+{"ts": "2026-05-09T15:06:34.468092Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "bad_password", "route": "/login", "meta": null}
+{"ts": "2026-05-09T15:07:12.129049Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-05-09T15:07:12.401135Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-05-09T15:07:12.761776Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-05-09T15:07:13.068774Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "mfa_required", "reason": "-", "route": "/login", "meta": null}
+{"ts": "2026-05-09T15:07:13.271886Z", "ip": "127.0.0.1", "username": "admin", "user_exists": false, "result": "invalid", "reason": "ratelimited", "route": "/login", "meta": {"retry_after": 25}}
+{"ts": "2026-05-09T15:08:55.806888Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "success", "reason": "mfa_ok", "route": "/mfa", "meta": null}
+{"ts": "2026-05-09T15:09:40.949572Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "mfa_bad", "route": "/mfa", "meta": null}
+{"ts": "2026-05-09T15:10:42.170858Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "mfa_bad", "route": "/mfa", "meta": null}
+{"ts": "2026-05-09T15:10:42.377676Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "mfa_bad", "route": "/mfa", "meta": null}
+{"ts": "2026-05-09T15:10:42.607640Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "mfa_bad", "route": "/mfa", "meta": null}
+{"ts": "2026-05-09T15:10:42.904956Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "mfa_bad", "route": "/mfa", "meta": null}
+{"ts": "2026-05-09T15:10:43.197753Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "mfa_bad", "route": "/mfa", "meta": null}
+{"ts": "2026-05-09T15:10:43.592631Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "ratelimited", "route": "/mfa", "meta": {"retry_after": 59}}
+{"ts": "2026-05-09T15:10:43.985505Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "ratelimited", "route": "/mfa", "meta": {"retry_after": 59}}
+{"ts": "2026-05-09T15:11:50.213296Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_safe", "route": "/guestbook", "meta": {"count": 0}}
+{"ts": "2026-05-09T15:11:57.419790Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:11:57.449653Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_safe", "route": "/guestbook", "meta": {"count": 1}}
+{"ts": "2026-05-09T15:12:25.786091Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "csrf_bad", "route": "/guestbook", "meta": null}
+{"ts": "2026-05-09T15:12:43.921131Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:12:44.103304Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:12:44.310491Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:12:44.704346Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:12:45.129689Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:12:45.502278Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:12:45.942691Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:12:46.356627Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:12:46.785501Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "xss_surface", "reason": "stored_raw", "route": "/guestbook", "meta": {"len": 5}}
+{"ts": "2026-05-09T15:12:47.277452Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "ratelimited", "route": "/guestbook", "meta": {"retry_after": 15}}
+{"ts": "2026-05-09T15:14:24.888893Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "logout", "reason": "ok", "route": "/logout", "meta": null}
+{"ts": "2026-05-09T15:14:48.589843Z", "ip": "127.0.0.1", "username": "admin", "user_exists": true, "result": "invalid", "reason": "csrf_bad", "route": "/logout", "meta": null}
